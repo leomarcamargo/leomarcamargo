@@ -122,9 +122,9 @@ Earlier roles include tech lead of an eight-person squad on an insurance platfor
   Processes CNAB bank files. A REST API and Blazor front end handle upload, validation, and dashboards. A Kafka-driven worker parses the files and persists the transactions to SQL Server. Storage can be Azure Blob or local. README in Portuguese, with an English version.
   `.NET 10` · `.NET Aspire` · `Kafka` · `SQL Server` · `EF Core` · `Docker`
 
-- **[transaction-challenge](https://github.com/leomarcamargo/transaction-challenge)**
-  Event-driven cash-flow service. The Transaction API stores entries and publishes them to Kafka. A consolidation worker computes the daily balance, caches it in Redis, and persists it in a separate SQL Server database. The whole environment runs with Docker Compose.
-  `.NET` · `Kafka` · `Redis` · `SQL Server` · `Docker Compose`
+- **[merchant-cash-flow](https://github.com/leomarcamargo/merchant-cash-flow)**
+  Event-driven cash-flow system for a merchant. The Transaction API saves entries and publishes them to Kafka through a transactional outbox. A worker consolidates the daily balance idempotently, with retries and a dead-letter topic, into SQL Server and a Redis cache, and a separate Balance API serves it. Blazor front end, OpenTelemetry traces and metrics in the Aspire Dashboard, C4 diagrams, and ADRs. The whole environment runs with Docker Compose.
+  `.NET 11` · `Kafka` · `Redis` · `SQL Server` · `Blazor` · `OpenTelemetry` · `Docker Compose`
 
 - **[lcs-urbanify](https://github.com/leomarcamargo/lcs-urbanify)**
   Vehicle rental system with separate Rides and Vehicles APIs. Redis provides distributed locking, and the architecture is documented with C4 context and container diagrams. Runs locally with .NET Aspire, which starts SQL Server and Redis.

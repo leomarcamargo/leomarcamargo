@@ -118,13 +118,13 @@ Earlier roles include tech lead of an eight-person squad on an insurance platfor
   Event-driven cash-flow system for a merchant. The Transaction API saves entries and publishes them to Kafka through a transactional outbox. A worker consolidates the daily balance idempotently, with retries and a dead-letter topic, into SQL Server and a Redis cache, and a separate Balance API serves it. Blazor front end, OpenTelemetry traces and metrics in the Aspire Dashboard, C4 diagrams, and ADRs. The whole environment runs with Docker Compose.
   `.NET 11` · `Kafka` · `Redis` · `SQL Server` · `Blazor` · `OpenTelemetry` · `Docker Compose`
 
+- **[finance-processor](https://github.com/leomarcamargo/finance-processor)**
+  CNAB bank file processor. A Blazor front end uploads the files and shows the import history and the transactions. A minimal API validates every record and keeps the original file in Azure Blob Storage (Azurite locally), and a Kafka worker imports the transactions exactly once into SQL Server, with an outbox, retries, and correlation ids. .NET Aspire starts the whole environment, with traces and metrics in the Aspire Dashboard.
+  `.NET 11` · `.NET Aspire` · `Kafka` · `SQL Server` · `Blazor` · `OpenTelemetry` · `xUnit v3`
+
 - **[stream-orchestrator](https://github.com/leomarcamargo/stream-orchestrator)**
   Blazor Server dashboard that runs and monitors many concurrent sessions. The orchestrator limits concurrency, state is polled as snapshots, and the tests replace the workload through an interface. Telemetry goes to the Aspire Dashboard through OpenTelemetry. Sessions use locally generated data and do not call external services.
   `.NET 11` · `Blazor` · `.NET Aspire` · `OpenTelemetry` · `xUnit`
-
-- **[finance-processor](https://github.com/leomarcamargo/finance-processor)**
-  Processes CNAB bank files. A REST API and Blazor front end handle upload, validation, and dashboards. A Kafka-driven worker parses the files and persists the transactions to SQL Server. Storage can be Azure Blob or local. README in Portuguese, with an English version.
-  `.NET 10` · `.NET Aspire` · `Kafka` · `SQL Server` · `EF Core` · `Docker`
 
 - **[lcs-urbanify](https://github.com/leomarcamargo/lcs-urbanify)**
   Vehicle rental system with separate Rides and Vehicles APIs. Redis provides distributed locking, and the architecture is documented with C4 context and container diagrams. Runs locally with .NET Aspire, which starts SQL Server and Redis.

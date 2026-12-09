@@ -114,6 +114,10 @@ Earlier roles include tech lead of an eight-person squad on an insurance platfor
 
 ## 🚀 Featured Projects
 
+- **[rotamo](https://github.com/leomarcamargo/rotamo)** *(in progress)*
+  Vehicle-sharing platform evolving from a two-API prototype into microservices on .NET 11 and .NET Aspire. The roadmap covers a single active ride per vehicle and per rider, enforced by database constraints and a Redis lock, RabbitMQ with a transactional outbox, inbox, retries, and dead letters, identity and secrets with Keycloak and OpenBao, simulated telematics and payment providers, and a Blazor back office. The work is planned in public, with issues, release milestones, a project board, ADRs, and a pull request check on every change.
+  `.NET 11` · `.NET Aspire` · `RabbitMQ` · `Redis` · `SQL Server` · `Keycloak` · `Blazor` · `GitHub Actions`
+
 - **[merchant-cash-flow](https://github.com/leomarcamargo/merchant-cash-flow)**
   Event-driven cash-flow system for a merchant. The Transaction API saves entries and publishes them to Kafka through a transactional outbox. A worker consolidates the daily balance idempotently, with retries and a dead-letter topic, into SQL Server and a Redis cache, and a separate Balance API serves it. Blazor front end, OpenTelemetry traces and metrics in the Aspire Dashboard, C4 diagrams, and ADRs. The whole environment runs with Docker Compose.
   `.NET 11` · `Kafka` · `Redis` · `SQL Server` · `Blazor` · `OpenTelemetry` · `Docker Compose`
@@ -125,10 +129,6 @@ Earlier roles include tech lead of an eight-person squad on an insurance platfor
 - **[stream-orchestrator](https://github.com/leomarcamargo/stream-orchestrator)**
   Blazor Server dashboard that runs and monitors many concurrent sessions. The orchestrator limits concurrency, state is polled as snapshots, and the tests replace the workload through an interface. Telemetry goes to the Aspire Dashboard through OpenTelemetry. Sessions use locally generated data and do not call external services.
   `.NET 11` · `Blazor` · `.NET Aspire` · `OpenTelemetry` · `xUnit`
-
-- **[lcs-urbanify](https://github.com/leomarcamargo/lcs-urbanify)**
-  Vehicle rental system with separate Rides and Vehicles APIs. Redis provides distributed locking, and the architecture is documented with C4 context and container diagrams. Runs locally with .NET Aspire, which starts SQL Server and Redis.
-  `.NET 9` · `.NET Aspire` · `Redis` · `C4 Model`
 
 More public repositories are at [github.com/leomarcamargo](https://github.com/leomarcamargo?tab=repositories).
 
